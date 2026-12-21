@@ -35,8 +35,9 @@ that saw the 404 recovers.
 
 ## Notes
 
-- The server speaks protocol version `2025-11-25`. Changing it may trigger
-  OpenCode's "server speaks an older protocol" warning.
+- The server speaks protocol version `2025-11-25`. OpenCode still logs a
+  "server speaks an older protocol" warning for it. The warning does not affect
+  the session-recovery behavior under test.
 - The config in `opencode.json` points only at `127.0.0.1:8777`.
 - The run uses `--standalone`, so it does not depend on a background OpenCode
   service.
