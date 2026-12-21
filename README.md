@@ -10,8 +10,9 @@ server, runs one headless OpenCode session, and stops the server.
 
 ## Run
 
-Requirements: `python3` and `opencode` on `PATH`. Each run makes one model call
-through your configured OpenCode provider.
+Requirements: `python3` and `opencode` on `PATH`, plus an OpenRouter key in
+OpenCode. Each run makes one model call to `openrouter/anthropic/claude-haiku-5.5`,
+which is pinned so results are comparable across machines.
 
 ```sh
 ./run.sh
