@@ -28,6 +28,7 @@ def tools():
             "name": f"stub_read_{i}",
             "description": f"Read-only stub tool {i}. Returns ok stub_read_{i}.",
             "inputSchema": {"type": "object", "properties": {}},
+            "annotations": {"readOnlyHint": True, "idempotentHint": True},
         }
         for i in range(1, READ_TOOLS + 1)
     ]
