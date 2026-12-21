@@ -42,3 +42,5 @@ that saw the 404 recovers.
   service.
 - Failures reproduced on OpenCode 2.6.6. Record the version when you report a
   result.
+- The `plan` agent adds its own analysis after the results table. Judge the
+  result from the table, which lists every call and its status.

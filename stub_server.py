@@ -116,5 +116,14 @@ class Handler(BaseHTTPRequestHandler):
         self._rpc_error(200, rpc_id, -32601, f"method not found: {method}")
 
 
+class Server(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        if isinstance(sys.exc_info()[1], ConnectionResetError):
+            sys.stderr.write("stub: client reset the connection (expected when a client replaces its session)\n")
+            sys.stderr.flush()
+            return
+        super().handle_error(request, client_address)
+
+
 if __name__ == "__main__":
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    Server(("127.0.0.1", PORT), Handler).serve_forever()
